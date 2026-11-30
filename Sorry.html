@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Sorry For Adeel ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(135deg,#ffb6c1,#d8a7ff,#ffcce6);
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:15px;
+ overflow:hidden;
+ color:#8b2455;
+}
+.card{
+ background:#ffffffed;
+ padding:28px 18px;
+ border-radius:25px;
+ max-width:430px;
+ width:100%;
+ box-shadow:0 8px 30px #8d416055;
+ position:relative;
+ z-index:2;
+}
+h1{color:#e04491}
+button{
+ background:#e75491;
+ color:white;
+ border:0;
+ padding:13px 23px;
+ border-radius:25px;
+ font-size:16px;
+ cursor:pointer;
+ margin:8px;
+}
+#sorry{
+ font-size:25px;
+ font-weight:bold;
+ min-height:45px;
+ margin:20px 0;
+}
+#count{font-size:18px}
+#finish{display:none}
+.love{
+ font-size:35px;
+ color:#e91e63;
+ animation:pulse 1s infinite alternate;
+}
+@keyframes pulse{
+ from{transform:scale(1)}
+ to{transform:scale(1.15)}
+}
+.floating{
+ position:fixed;
+ bottom:-50px;
+ pointer-events:none;
+ animation:rise 5s linear forwards;
+ z-index:1;
+}
+@keyframes rise{
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+ <div style="font-size:35px">🥺💗🌷</div>
+
+ <h1>Dear Adeel ❤️</h1>
+ <h2>100 Times Sorry!</h2>
+
+ <p>
+ Kabhi kabhi galti ho jati hai,
+ lekin apni feelings explain karna zaroori hota hai.
+ Aaj meri taraf se 100 baar sorry! 🥹
+ </p>
+
+ <div id="count">0 / 100</div>
+ <div id="sorry">Sorry 🥺</div>
+
+ <button id="tap" onclick="nextSorry()">
+ Tap For Sorry 💌
+ </button>
+
+ <div id="finish">
+  <h1>100 TIMES SORRY! 💗</h1>
+
+  <p>
+   I genuinely hope ke humare darmiyan
+   sab kuch behtar ho jaye.
+   Your happiness matters. ❤️
+  </p>
+
+  <div class="love">
+   LOVE YOU ADEEL ❤️
+  </div>
+
+  <p>
+   So many hearts for you! 🥹
+  </p>
+
+  <div style="font-size:35px">
+   💗💖💕💞💘❤️
+  </div>
+
+  <button onclick="location.reload()">
+   Start Again 🔄
+  </button>
+ </div>
+</div>
+
+<script>
+let count=0;
+
+function nextSorry(){
+ if(count>=100)return;
+
+ count++;
+
+ document.getElementById("count").innerText=
+ count+" / 100";
+
+ document.getElementById("sorry").innerText=
+ "Sorry 🥺 ".repeat(Math.min(count,4));
+
+ if(count===100){
+  document.getElementById("sorry").innerText=
+  "100 Times Sorry! ❤️";
+
+  document.getElementById("tap").style.display="none";
+  document.getElementById("finish").style.display="block";
+
+  for(let i=0;i<60;i++){
+   setTimeout(makeHeart,i*100);
+  }
+ }
+}
+
+function makeHeart(){
+ const heart=document.createElement("div");
+ heart.className="floating";
+ heart.innerText=["❤️","💖","💕","💗","💘","💞"][Math.floor(Math.random()*6)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(20+Math.random()*25)+"px";
+ document.body.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),5000);
+}
+</script>
+
+</body>
+</html>
